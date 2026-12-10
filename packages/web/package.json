@@ -1,0 +1,33 @@
+{
+  "name": "@happeo/usage-events-monitoring-web",
+  "private": true,
+  "version": "0.0.6",
+  "type": "module",
+  "main": "./dist/usage-events-monitoring-web.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/usage-events-monitoring-web.js",
+      "require": "./dist/usage-events-monitoring-web.umd.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@microsoft/api-extractor": "^7.60.1",
+    "@happeo/usage-events-monitoring-core": "*",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^8.3.8",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.0"
+  }
+}
