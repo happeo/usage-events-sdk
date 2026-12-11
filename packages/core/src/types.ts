@@ -1,7 +1,17 @@
 /** Carried on every envelope so the same event_type rolls up across
  * platforms instead of needing a name prefix (e.g. mobile's old Pendo
- * wrapper prefixed every event name with "Mobile - "). */
-export type Platform = "web" | "react-native";
+ * wrapper prefixed every event name with "Mobile - "). A free string, not a
+ * fixed union - there isn't one "web" app, there's several distinct ones
+ * (Happeo's own prod web app, its staging deployment, Anchoris, the MCP
+ * server web UI, ...), same as Pendo already tracks them as separate
+ * applications. Recommended values, not enforced: "ios" / "android" for
+ * mobile (React Native's own `Platform.OS` already returns exactly these -
+ * the consuming app passes that straight through to `TrackerConfig.platform`,
+ * this SDK doesn't import `react-native` itself - see
+ * app-state-flush.ts's dependency-injection comment for why), and one
+ * distinct value per web app/deployment for web (e.g. "web", "web-dev",
+ * "web-anchoris" - the consuming app's own choice, this SDK has no opinion). */
+export type Platform = string;
 
 export interface EventContext {
   tenantId: string;

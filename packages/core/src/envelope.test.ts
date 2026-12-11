@@ -24,7 +24,7 @@ describe("buildEnvelope", () => {
     const envelope = buildEnvelope("poll_created", undefined, {
       tenantId: "t",
       sessionId: "s",
-      platform: "react-native",
+      platform: "ios",
     });
     expect(envelope.metadata).toEqual({});
   });

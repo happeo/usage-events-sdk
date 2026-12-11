@@ -17,7 +17,7 @@ describe("package entry point (src/index.ts)", () => {
     const tracker = createTracker({
       endpoint: "https://example.test/events",
       tenantId: "consumer-tenant",
-      platform: "react-native",
+      platform: "ios",
       getSessionId: () => "consumer-session",
       storage: createInMemoryStorageAdapter(),
     });
